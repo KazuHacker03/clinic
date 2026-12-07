@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gentle Hands | Sign In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #2a8170;
+    --teal-dark: #1f5f53;
+    --teal-deep: #174a42;
+    --mint: #a8e6d3;
+    --cream: #fcf8f3;
+    --ink: #1b4a43;
+    --muted: #5b7c76;
+    --white: #ffffff;
+    --danger: #c0392b;
+    --success: #2a8170;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "DM Sans", system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .brand-name, .hero-title {
+    font-family: "Manrope", "DM Sans", sans-serif;
+  }
+
+  /* ---------- Header (matches screenshot) ---------- */
+  header {
+    background: var(--teal);
+    height: 72px;
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--white);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-icon { width: 36px; height: 36px; fill: var(--mint); }
+  .brand-name { font-weight: 800; font-size: 17px; letter-spacing: 0.5px; }
+  .brand-sub {
+    font-size: 10px; letter-spacing: 2px; color: var(--mint);
+    text-transform: uppercase; margin-top: 2px; font-weight: 600;
+  }
+  .header-right { display: flex; align-items: center; gap: 16px; }
+  .header-user { font-size: 14px; color: var(--mint); font-weight: 500; }
+
+  .btn-light {
+    background: var(--white);
+    color: var(--teal-dark);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-light:hover { background: #eef7f4; }
+
+  /* ---------- Hero band ---------- */
+  .hero {
+    background: linear-gradient(90deg, rgba(23,74,66,0.92) 0%, rgba(42,129,112,0.82) 55%, rgba(42,129,112,0.55) 100%),
+                radial-gradient(circle at 80% 40%, #cfeee3 0%, transparent 55%);
+    padding: 64px 48px 80px;
+    color: var(--white);
+  }
+  .eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--mint);
+  }
+  .hero-title {
+    font-size: 52px; font-weight: 800; line-height: 1.1;
+    margin: 14px 0 14px; letter-spacing: -1px;
+  }
+  .hero-text { font-size: 17px; line-height: 1.6; opacity: 0.92; max-width: 520px; }
+
+  /* ---------- Auth card ---------- */
+  .wrap {
+    max-width: 1100px;
+    margin: -48px auto 60px;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 40px;
+    align-items: start;
+  }
+  .side-info h2 {
+    font-size: 30px; font-weight: 800; color: var(--teal-deep);
+    margin-bottom: 12px; letter-spacing: -0.5px;
+  }
+  .side-info p { color: var(--muted); line-height: 1.7; font-size: 15px; margin-bottom: 14px; }
+  .side-info .pill {
+    display: inline-block; background: #e3f4ee; color: var(--teal-dark);
+    padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    margin: 4px 6px 4px 0;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 36px 34px;
+    box-shadow: 0 18px 40px rgba(23,74,66,0.12);
+    border: 1px solid #e4efeb;
+  }
+  .tabs {
+    display: flex; background: #eef6f3; border-radius: 10px; padding: 5px; margin-bottom: 26px;
+  }
+  .tab {
+    flex: 1; border: none; background: transparent; padding: 10px;
+    border-radius: 7px; font-weight: 700; font-size: 14px; cursor: pointer;
+    color: var(--muted); font-family: inherit;
+  }
+  .tab.active { background: var(--teal); color: var(--white); }
+
+  .card h3 { font-size: 22px; color: var(--teal-deep); margin-bottom: 6px; }
+  .card .sub { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+
+  label {
+    display: block; font-size: 13px; font-weight: 600;
+    color: var(--ink); margin-bottom: 6px;
+  }
+  .field { margin-bottom: 16px; }
+  input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1.5px solid #cfe3dd;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--ink);
+    background: #fbfdfc;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(42,129,112,0.15); }
+
+  .btn-primary {
+    width: 100%;
+    background: var(--teal);
+    color: var(--white);
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    margin-top: 6px;
+    transition: background .2s;
+  }
+  .btn-primary:hover { background: var(--teal-dark); }
+
+  .msg {
+    font-size: 14px; padding: 10px 12px; border-radius: 8px;
+    margin-bottom: 16px; display: none;
+  }
+  .msg.error { display: block; background: #fdecea; color: var(--danger); }
+  .msg.ok { display: block; background: #e3f4ee; color: var(--teal-dark); }
+
+  .hint { font-size: 12px; color: var(--muted); margin-top: -8px; margin-bottom: 14px; }
+
+  /* ---------- Dashboard ---------- */
+  #dashboard { display: none; }
+  .dash {
+    max-width: 1100px; margin: 40px auto; padding: 0 24px;
+  }
+  .dash-top {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
+  }
+  .dash-top h2 { font-size: 28px; color: var(--teal-deep); font-weight: 800; }
+  .badge {
+    display: inline-block; background: var(--teal); color: var(--white);
+    padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700;
+    letter-spacing: 1px; margin-left: 8px; vertical-align: middle;
+  }
+  .btn-outline {
+    background: var(--white); color: var(--teal-dark);
+    border: 1.5px solid var(--teal); padding: 9px 18px; border-radius: 6px;
+    font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit;
+  }
+  .btn-outline:hover { background: #eef7f4; }
+
+  table {
+    width: 100%; border-collapse: collapse; background: var(--white);
+    border-radius: 12px; overflow: hidden;
+    box-shadow: 0 10px 30px rgba(23,74,66,0.08);
+  }
+  th, td { text-align: left; padding: 14px 18px; font-size: 14px; }
+  th {
+    background: var(--teal); color: var(--white);
+    font-weight: 700; letter-spacing: 0.5px; font-size: 13px;
+  }
+  tr + tr td { border-top: 1px solid #edf5f2; }
+  .role-tag {
+    background: #e3f4ee; color: var(--teal-dark);
+    padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  }
+  .empty { text-align: center; color: var(--muted); padding: 30px; }
+
+  footer {
+    text-align: center; padding: 24px; font-size: 13px;
+    color: var(--muted); background: #f3ebe0;
+  }
+
+  @media (max-width: 900px) {
+    header { padding: 0 20px; }
+    .hero { padding: 48px 20px 70px; }
+    .hero-title { font-size: 38px; }
+    .wrap { grid-template-columns: 1fr; margin-top: -40px; }
+    .header-user { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="brand">
+    <svg class="brand-icon" viewBox="0 0 64 64">
+      <ellipse cx="14" cy="28" rx="6" ry="8"/>
+      <ellipse cx="26" cy="14" rx="6" ry="8"/>
+      <ellipse cx="40" cy="14" rx="6" ry="8"/>
+      <ellipse cx="52" cy="28" rx="6" ry="8"/>
+      <path d="M32 30c-8 0-16 12-16 20 0 5 4 7 8 7 3-1 5-2 8-2s5 1 8 2c4 0 8-2 8-7 0-8-8-20-16-20z"/>
+    </svg>
+    <div>
+      <div class="brand-name">GENTLE HANDS</div>
+      <div class="brand-sub">Animal Clinic and Shelter</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="header-user" id="headerUser"></span>
+    <button class="btn-light" id="headerBtn">Sign In</button>
+  </div>
+</header>
+
+<!-- ============ AUTH VIEW ============ -->
+<div id="authView">
+  <section class="hero">
+    <div class="eyebrow">A little care goes a long way</div>
+    <h1 class="hero-title">Welcome back to<br>Gentle Hands</h1>
+    <p class="hero-text">Sign in to manage visits, pet records and shelter requests. New here? Create an account in a few seconds.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="side-info">
+      <h2>Care for every furry friend</h2>
+      <p>Our pet-loving team is here to help with check-ups, vaccinations, grooming and shelter adoptions.</p>
+      <span class="pill">Free check-up</span>
+      <span class="pill">Vaccination</span>
+      <span class="pill">Adoption</span>
+      <span class="pill">Emergency care</span>
+    </div>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Sign In</button>
+        <button class="tab" data-tab="signup">Sign Up</button>
+      </div>
+
+      <div id="msg" class="msg"></div>
+
+      <!-- Login form -->
+      <form id="loginForm" novalidate>
+        <h3>Sign in to your account</h3>
+        <p class="sub">Enter your username and password.</p>
+        <div class="field">
+          <label for="loginUser">Username</label>
+          <input id="loginUser" type="text" placeholder="Enter your username" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="loginPass">Password</label>
+          <input id="loginPass" type="password" placeholder="Enter your password" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn-primary">Sign In</button>
+      </form>
+
+      <!-- Signup form -->
+      <form id="signupForm" novalidate style="display:none">
+        <h3>Create an account</h3>
+        <p class="sub">Choose a username and password.</p>
+        <div class="field">
+          <label for="signUser">Username</label>
+          <input id="signUser" type="text" placeholder="Choose a username" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="signPass">Password</label>
+          <input id="signPass" type="password" placeholder="At least 6 characters" autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label for="signConfirm">Confirm Password</label>
+          <input id="signConfirm" type="password" placeholder="Re-type your password" autocomplete="new-password">
+        </div>
+        <button type="submit" class="btn-primary">Sign Up</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DASHBOARD VIEW ============ -->
+<div id="dashboard">
+  <div class="dash">
+    <div class="dash-top">
+      <h2>Welcome, <span id="dashName"></span> <span class="badge">ADMIN</span></h2>
+      <button class="btn-outline" id="logoutBtn">Log out</button>
+    </div>
+    <h3 style="margin-bottom:14px;color:var(--teal-deep)">Registered accounts</h3>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Username</th><th>Role</th><th>Date Created</th></tr>
+      </thead>
+      <tbody id="userRows"></tbody>
+    </table>
+  </div>
+</div>
+
+<footer>&copy; 2026 Gentle Hands Animal Clinic and Shelter. All rights reserved.</footer>
+
+<script>
+  // ---------- Storage helpers ----------
+  const USERS_KEY = "gh_users";
+  const SESSION_KEY = "gh_session";
+
+  // Admin account (your account). Log in with these to access the admin panel.
+  const DEFAULT_ADMIN = { username: "admin", password: "admin123", role: "ADMIN", created: new Date().toISOString() };
+
+  // Every new sign-up is given the ADMIN role, as requested.
+  const NEW_ACCOUNT_ROLE = "ADMIN";
+
+  function getUsers() {
+    let users = JSON.parse(localStorage.getItem(USERS_KEY) || "null");
+    if (!users) {
+      users = [DEFAULT_ADMIN];
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    }
+    return users;
+  }
+  function saveUsers(users) { localStorage.setItem(USERS_KEY, JSON.stringify(users)); }
+  function getSession() { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); }
+  function setSession(user) { localStorage.setItem(SESSION_KEY, JSON.stringify(user)); }
+  function clearSession() { localStorage.removeItem(SESSION_KEY); }
+
+  // ---------- UI helpers ----------
+  const msg = document.getElementById("msg");
+  function showMsg(text, type) {
+    msg.textContent = text;
+    msg.className = "msg " + type;
+  }
+  function clearMsg() { msg.className = "msg"; msg.textContent = ""; }
+
+  // ---------- Tabs ----------
+  const tabs = document.querySelectorAll(".tab");
+  const loginForm = document.getElementById("loginForm");
+  const signupForm = document.getElementById("signupForm");
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      tabs.forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      const isLogin = tab.dataset.tab === "login";
+      loginForm.style.display = isLogin ? "block" : "none";
+      signupForm.style.display = isLogin ? "none" : "block";
+      clearMsg();
+    });
+  });
+
+  function switchTo(tabName) {
+    document.querySelector(`.tab[data-tab="${tabName}"]`).click();
+  }
+
+  // ---------- Sign up ----------
+  signupForm.addEventListener("submit", e => {
+    e.preventDefault();
+    clearMsg();
+    const username = document.getElementById("signUser").value.trim();
+    const password = document.getElementById("signPass").value;
+    const confirm = document.getElementById("signConfirm").value;
+
+    if (!username || !password || !confirm) return showMsg("Please fill in all fields.", "error");
+    if (username.length < 3) return showMsg("Username must be at least 3 characters.", "error");
+    if (password.length < 6) return showMsg("Password must be at least 6 characters.", "error");
+    if (password !== confirm) return showMsg("Passwords do not match.", "error");
+
+    const users = getUsers();
+    if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+      return showMsg("Username already exists. Please choose another.", "error");
+    }
+
+    const newUser = { username, password, role: NEW_ACCOUNT_ROLE, created: new Date().toISOString() };
+    users.push(newUser);
+    saveUsers(users);
+
+    signupForm.reset();
+    showMsg("Account created! You can now sign in.", "ok");
+    switchTo("login");
+    document.getElementById("loginUser").value = username;
+    document.getElementById("loginPass").focus();
+  });
+
+  // ---------- Sign in ----------
+  loginForm.addEventListener("submit", e => {
+    e.preventDefault();
+    clearMsg();
+    const username = document.getElementById("loginUser").value.trim();
+    const password = document.getElementById("loginPass").value;
+
+    if (!username || !password) return showMsg("Please enter your username and password.", "error");
+
+    const user = getUsers().find(
+      u => u.username.toLowerCase() === username.toLowerCase() && u.password === password
+    );
+    if (!user) return showMsg("Invalid username or password.", "error");
+
+    setSession({ username: user.username, role: user.role });
+    loginForm.reset();
+    showDashboard();
+  });
+
+  // ---------- Dashboard ----------
+  function showDashboard() {
+    const session = getSession();
+    if (!session) return showAuth();
+
+    document.getElementById("authView").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+    document.getElementById("headerUser").textContent = "Signed in as " + session.username;
+    document.getElementById("headerBtn").style.display = "none";
+    document.getElementById("dashName").textContent = session.username;
+
+    renderUsers();
+  }
+
+  function showAuth() {
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("authView").style.display = "block";
+    document.getElementById("headerUser").textContent = "";
+    document.getElementById("headerBtn").style.display = "inline-block";
+    clearMsg();
+  }
+
+  function renderUsers() {
+    const tbody = document.getElementById("userRows");
+    const users = getUsers();
+    tbody.innerHTML = "";
+    users.forEach((u, i) => {
+      const tr = document.createElement("tr");
+      const date = u.created ? new Date(u.created).toLocaleString() : "-";
+      tr.innerHTML = `
+        <td>${i + 1}</td>
+        <td></td>
+        <td><span class="role-tag">${u.role}</span></td>
+        <td>${date}</td>`;
+      tr.children[1].textContent = u.username; // safe text output
+      tbody.appendChild(tr);
+    });
+    if (!users.length) {
+      tbody.innerHTML = `<tr><td colspan="4" class="empty">No accounts yet.</td></tr>`;
+    }
+  }
+
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    clearSession();
+    showAuth();
+    switchTo("login");
+  });
+
+  document.getElementById("headerBtn").addEventListener("click", () => switchTo("login"));
+
+  // ---------- Init ----------
+  getUsers(); // seeds the admin account on first load
+  if (getSession()) showDashboard();
+</script>
+</body>
+</html>
