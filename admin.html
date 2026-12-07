@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin | Gentle Hands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <a class="brand" href="index.html">
+    <svg class="brand-icon" viewBox="0 0 64 64">
+      <ellipse cx="14" cy="28" rx="6" ry="8"/><ellipse cx="26" cy="14" rx="6" ry="8"/>
+      <ellipse cx="40" cy="14" rx="6" ry="8"/><ellipse cx="52" cy="28" rx="6" ry="8"/>
+      <path d="M32 30c-8 0-16 12-16 20 0 5 4 7 8 7 3-1 5-2 8-2s5 1 8 2c4 0 8-2 8-7 0-8-8-20-16-20z"/>
+    </svg>
+    <div>
+      <div class="brand-name">GENTLE HANDS</div>
+      <div class="brand-sub">Admin Panel</div>
+    </div>
+  </a>
+  <div class="header-right" id="headerRight"></div>
+</header>
+
+<section class="page-top wrap">
+  <span class="eyebrow dark">Admin</span>
+  <h2 style="font-size:30px;font-weight:800;color:var(--teal-deep);margin-top:6px">Welcome, <span id="adminName"></span></h2>
+</section>
+
+<section class="block" style="padding-top:30px">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="n" id="statTotal">0</div><div class="l">Active appointments</div></div>
+      <div class="stat"><div class="n" id="statToday">0</div><div class="l">Booked for today</div></div>
+      <div class="stat"><div class="n" id="statUsers">0</div><div class="l">Registered accounts</div></div>
+    </div>
+
+    <h3 class="h-title">All appointments</h3>
+    <div class="table-card">
+      <table>
+        <thead><tr><th>Owner</th><th>Service</th><th>Date</th><th>Time</th><th>Status</th><th></th></tr></thead>
+        <tbody id="apptRows"></tbody>
+      </table>
+    </div>
+
+    <h3 class="h-title">Registered accounts</h3>
+    <div class="table-card">
+      <table>
+        <thead><tr><th>#</th><th>Username</th><th>Role</th><th>Date Created</th></tr></thead>
+        <tbody id="userRows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; 2026 Gentle Hands Animal Clinic and Shelter. All rights reserved.</footer>
+
+<script src="common.js"></script>
+<script>
+  const session = guard("ADMIN");
+  if (session) {
+    renderUserHeader(session);
+    document.getElementById("adminName").textContent = session.username;
+    renderAdmin();
+  }
+
+  function renderAdmin() {
+    const appts = getAppts().slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+    const users = getUsers();
+    const today = todayStr();
+
+    document.getElementById("statTotal").textContent = appts.filter(a => a.status !== "Cancelled").length;
+    document.getElementById("statToday").textContent = appts.filter(a => a.date === today && a.status === "Booked").length;
+    document.getElementById("statUsers").textContent = users.length;
+
+    const aBody = document.getElementById("apptRows");
+    if (!appts.length) {
+      aBody.innerHTML = `<tr><td colspan="6" class="empty">No appointments yet.</td></tr>`;
+    } else {
+      aBody.innerHTML = appts.map(a => {
+        const cls = a.status === "Done" ? "done" : a.status === "Cancelled" ? "cancel" : "";
+        const actions = a.status === "Booked"
+          ? `<button class="btn-teal" data-act="done" data-id="${esc(a.id)}">Done</button>
+             <button class="btn-danger" data-act="cancel" data-id="${esc(a.id)}">Cancel</button>`
+          : "";
+        return `<tr>
+          <td><strong>${esc(a.username)}</strong>${a.note ? `<div class="muted-sm">${esc(a.note)}</div>` : ""}</td>
+          <td>${esc(a.service)}</td>
+          <td>${fmtDate(a.date)}</td>
+          <td>${fmtTime(a.time)}</td>
+          <td><span class="badge ${cls}">${esc(a.status)}</span></td>
+          <td style="text-align:right;white-space:nowrap;display:flex;gap:6px;justify-content:flex-end">${actions}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    document.getElementById("userRows").innerHTML = users.map((u, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${esc(u.username)}</td>
+        <td><span class="role-tag">${esc(u.role)}</span></td>
+        <td>${u.created ? new Date(u.created).toLocaleString() : "-"}</td>
+      </tr>`).join("");
+  }
+
+  document.getElementById("apptRows").addEventListener("click", e => {
+    const btn = e.target.closest("[data-act]");
+    if (!btn) return;
+    const appts = getAppts();
+    const a = appts.find(x => x.id === btn.dataset.id);
+    if (!a) return;
+    a.status = btn.dataset.act === "done" ? "Done" : "Cancelled";
+    saveAppts(appts);
+    renderAdmin();
+  });
+</script>
+</body>
+</html>
