@@ -3,7 +3,7 @@ const USERS_KEY = "gh_users";
 const SESSION_KEY = "gh_session";
 const APPTS_KEY = "gh_appts";
 
-// Roles: ADMIN goes to admin.html, USER goes to dashboard.html
+// New sign-ups are regular users. Only the admin account below is ADMIN.
 const NEW_ACCOUNT_ROLE = "USER";
 
 const SERVICES = [
@@ -33,7 +33,7 @@ function clearSession() { localStorage.removeItem(SESSION_KEY); }
 // ---------- Routing by role ----------
 function homeFor(role) { return role === "ADMIN" ? "admin.html" : "dashboard.html"; }
 
-// Call at the top of each protected page. wantRole: "ADMIN" or "USER"
+// Call at the top of protected pages. wantRole: "ADMIN" or "USER"
 function guard(wantRole) {
   const s = getSession();
   if (!s) { window.location.replace("index.html"); return null; }
@@ -64,15 +64,15 @@ function fmtTime(t) {
   return h + ":" + String(m).padStart(2, "0") + " " + ap;
 }
 
-// ---------- Messages ----------
+// ---------- Messages (Bootstrap alerts) ----------
 function showMsg(id, text, type) {
   const el = document.getElementById(id);
   el.textContent = text;
-  el.className = "msg " + type;
+  el.className = "alert d-block mb-3 " + (type === "error" ? "alert-danger" : "alert-success");
 }
 function clearMsg(id) {
   const el = document.getElementById(id);
-  el.className = "msg";
+  el.className = "alert d-none mb-3";
   el.textContent = "";
 }
 
@@ -80,8 +80,8 @@ function clearMsg(id) {
 function renderUserHeader(session) {
   const box = document.getElementById("headerRight");
   box.innerHTML = `
-    <span class="header-user">Signed in as ${esc(session.username)}</span>
-    <button class="btn-ghost" id="logoutBtn">Log out</button>`;
+    <span class="small fw-semibold text-white me-2">Signed in as ${esc(session.username)}</span>
+    <button class="btn btn-gh-outline btn-sm" id="logoutBtn">Log out</button>`;
   document.getElementById("logoutBtn").addEventListener("click", () => {
     clearSession();
     window.location.replace("index.html");
