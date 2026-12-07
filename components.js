@@ -1,89 +1,92 @@
-// Ini-inject ang header at footer sa bawat page.
-// Ang active link ay galing sa data-page ng <body>.
-(function () {
-  const page = document.body.dataset.page || '';
+// ================= Gentle Hands shared logic =================
+const USERS_KEY = "gh_users";
+const SESSION_KEY = "gh_session";
+const APPTS_KEY = "gh_appts";
 
-  const navItems = [
-    { key: 'home',      label: 'Home',      href: 'index.html' },
-    { key: 'services',  label: 'Services',  href: 'request-service.html' },
-    { key: 'about',     label: 'About Us',  href: 'index.html#about' },
-    { key: 'locations', label: 'Locations', href: 'index.html#locations' },
-  ];
+// Roles: ADMIN goes to admin.html, USER goes to dashboard.html
+const NEW_ACCOUNT_ROLE = "USER";
 
-  const navLinks = navItems.map(i =>
-    `<li class="nav-item">
-       <a class="nav-link ${page === i.key ? 'active' : ''}" href="${i.href}">${i.label}</a>
-     </li>`
-  ).join('');
+const SERVICES = [
+  { name: "Wellness Exam", desc: "Preventive advice and basic health assessment" },
+  { name: "Grooming", desc: "Bath, trimming and coat care" },
+  { name: "Pet Vaccination", desc: "Routine vaccines for dogs and cats" },
+  { name: "General Check-up", desc: "Free check-up for your pets" }
+];
+const TIME_SLOTS = ["09:00", "10:00", "11:00", "13:00", "14:00", "15:00", "16:00"];
 
-  const header = `
-  <header class="site-header">
-    <nav class="navbar navbar-expand-lg navbar-dark">
-      <div class="container-fluid px-4 px-lg-5">
-        <a class="navbar-brand brand" href="index.html">
-          ${paw()}
-          <span class="brand-text">
-            <strong>GENTLE HANDS</strong>
-            <small>ANIMAL CLINIC AND SHELTER</small>
-          </span>
-        </a>
+// Your admin account. Log in with these to reach the admin dashboard.
+const DEFAULT_ADMIN = { username: "admin", password: "admin123", role: "ADMIN", created: new Date().toISOString() };
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#mainNav" aria-controls="mainNav"
-                aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
+// ---------- Storage ----------
+function getUsers() {
+  let u = JSON.parse(localStorage.getItem(USERS_KEY) || "null");
+  if (!u) { u = [DEFAULT_ADMIN]; localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+  return u;
+}
+function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+function getAppts() { return JSON.parse(localStorage.getItem(APPTS_KEY) || "[]"); }
+function saveAppts(a) { localStorage.setItem(APPTS_KEY, JSON.stringify(a)); }
+function getSession() { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); }
+function setSession(s) { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); }
+function clearSession() { localStorage.removeItem(SESSION_KEY); }
 
-        <div class="collapse navbar-collapse" id="mainNav">
-          <ul class="navbar-nav mx-auto gap-lg-4">
-            ${navLinks}
-          </ul>
-          <a class="btn btn-light header-cta" href="https://web.facebook.com/profile.php?id=100007697833749">Contact Us</a>
-        </div>
-      </div>
-    </nav>
-  </header>`;
+// ---------- Routing by role ----------
+function homeFor(role) { return role === "ADMIN" ? "admin.html" : "dashboard.html"; }
 
-  const footer = `
-  <footer class="site-footer">
-    <div class="container">
-      <div class="row gy-4">
-        <div class="col-md-4">
-          <a class="brand" href="index.html">
-            ${paw()}
-            <span class="brand-text"><strong>GENTLE HANDS</strong><small>ANIMAL CLINIC AND SHELTER</small></span>
-          </a>
-        </div>
-        <div class="col-6 col-md-4">
-          <h6>Quick Links</h6>
-          <a href="index.html">Home</a>
-          <a href="services.html">Services</a>
-          <a href="index.html#locations">Locations</a>
-        </div>
-        <div class="col-6 col-md-4">
-          <h6>Services</h6>
-          <a href="services.html">Consultation &amp; Check-Up</a>
-          <a href="services.html">Pet Grooming</a>
-          <a href="services.html">Vaccination &amp; Deworming</a>
-          <a href="services.html">Wellness Check-Up</a>
-        </div>
-      </div>
-      <p class="copyright">© 2026 Gentle Hands Animal Clinic and Shelter. Made with care for pets.</p>
-    </div>
-  </footer>`;
+// Call at the top of each protected page. wantRole: "ADMIN" or "USER"
+function guard(wantRole) {
+  const s = getSession();
+  if (!s) { window.location.replace("index.html"); return null; }
+  if (s.role !== wantRole) { window.location.replace(homeFor(s.role)); return null; }
+  return s;
+}
 
-  function paw() {
-    return `<svg class="brand-mark" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
-      <ellipse cx="14" cy="26" rx="6" ry="8" fill="#b8e6d9"/>
-      <ellipse cx="26" cy="14" rx="6" ry="8" fill="#b8e6d9"/>
-      <ellipse cx="40" cy="14" rx="6" ry="8" fill="#b8e6d9"/>
-      <ellipse cx="52" cy="26" rx="6" ry="8" fill="#b8e6d9"/>
-      <path d="M32 30c-8 0-14 10-14 16 0 5 4 7 8 6 3-1 4-2 6-2s3 1 6 2c4 1 8-1 8-6 0-6-6-16-14-16z" fill="#7fd0bd"/>
-    </svg>`;
-  }
+// ---------- Booking helpers ----------
+// A slot is taken when an active (not cancelled) booking has the same service, date and time
+function isTaken(service, date, time) {
+  return getAppts().some(a => a.service === service && a.date === date && a.time === time && a.status !== "Cancelled");
+}
 
-  const h = document.getElementById('site-header');
-  const f = document.getElementById('site-footer');
-  if (h) h.innerHTML = header;
-  if (f) f.innerHTML = footer;
-})();
+// ---------- Formatting ----------
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function fmtDate(s) {
+  const [y, m, d] = s.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString("en-PH", { month: "short", day: "numeric", year: "numeric" });
+}
+function fmtTime(t) {
+  let [h, m] = t.split(":").map(Number);
+  const ap = h >= 12 ? "PM" : "AM";
+  h = h % 12 || 12;
+  return h + ":" + String(m).padStart(2, "0") + " " + ap;
+}
+
+// ---------- Messages ----------
+function showMsg(id, text, type) {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.className = "msg " + type;
+}
+function clearMsg(id) {
+  const el = document.getElementById(id);
+  el.className = "msg";
+  el.textContent = "";
+}
+
+// ---------- Header for protected pages ----------
+function renderUserHeader(session) {
+  const box = document.getElementById("headerRight");
+  box.innerHTML = `
+    <span class="header-user">Signed in as ${esc(session.username)}</span>
+    <button class="btn-ghost" id="logoutBtn">Log out</button>`;
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    clearSession();
+    window.location.replace("index.html");
+  });
+}
+
+// Seed the admin account on first load
+getUsers();
