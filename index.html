@@ -4,167 +4,356 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gentle Hands | Animal Clinic and Shelter</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<header>
-  <a class="brand" href="index.html">
-    <svg class="brand-icon" viewBox="0 0 64 64">
-      <ellipse cx="14" cy="28" rx="6" ry="8"/><ellipse cx="26" cy="14" rx="6" ry="8"/>
-      <ellipse cx="40" cy="14" rx="6" ry="8"/><ellipse cx="52" cy="28" rx="6" ry="8"/>
-      <path d="M32 30c-8 0-16 12-16 20 0 5 4 7 8 7 3-1 5-2 8-2s5 1 8 2c4 0 8-2 8-7 0-8-8-20-16-20z"/>
-    </svg>
-    <div>
-      <div class="brand-name">GENTLE HANDS</div>
-      <div class="brand-sub">Animal Clinic and Shelter</div>
+<!-- HEADER -->
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg navbar-dark p-0">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand brand" href="index.html">
+        <span class="brand-mark">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="#b8e6d3">
+            <ellipse cx="14" cy="28" rx="6" ry="8"/><ellipse cx="26" cy="14" rx="6" ry="8"/>
+            <ellipse cx="40" cy="14" rx="6" ry="8"/><ellipse cx="52" cy="28" rx="6" ry="8"/>
+            <path d="M32 30c-8 0-16 12-16 20 0 5 4 7 8 7 3-1 5-2 8-2s5 1 8 2c4 0 8-2 8-7 0-8-8-20-16-20z"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>GENTLE HANDS</strong>
+          <small>ANIMAL CLINIC AND SHELTER</small>
+        </span>
+      </a>
+      <button class="navbar-toggler border-0 ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#locations">Locations</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2" id="headerRight">
+          <button class="header-cta btn bg-white" id="openAuthBtn">Sign In</button>
+        </div>
+      </div>
     </div>
-  </a>
-  <nav>
-    <a href="#services">Services</a>
-    <a href="#about">About Us</a>
-    <a href="#locations">Locations</a>
-    <a href="#contact">Contact</a>
   </nav>
-  <div class="header-right">
-    <button class="btn-light" id="openAuthBtn">Sign In</button>
-  </div>
 </header>
 
-<section class="hero">
-  <span class="eyebrow">A little care goes a long way</span>
-  <h1>Free check-up for your pets</h1>
-  <p>A happy check-up today can help your furry friend live a healthier life. Book a visit with our pet-loving team.</p>
-  <button class="btn-main" id="heroBookBtn">Book now ↗</button>
-</section>
+<main>
 
-<section class="block" id="services">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow dark">We're here to help</span>
-        <h2>Services &amp; requests</h2>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div style="max-width:500px;">
+        <span class="eyebrow">A little care goes a long way</span>
+        <h1>Free check-up for<br>your pets</h1>
+        <p>A happy check-up today can help your furry friend live a healthier life. Book a visit with our pet-loving team.</p>
+        <button class="btn btn-gh-light btn-lg px-4" id="heroBookBtn">Book now ↗</button>
       </div>
     </div>
-    <div class="svc-grid">
-      <div class="svc-card"><h3>Wellness Exam</h3><p>Preventive advice and basic health assessment.</p><button class="btn-teal" data-book>Request now ↗</button></div>
-      <div class="svc-card"><h3>Grooming</h3><p>Bath, trimming and coat care.</p><button class="btn-teal" data-book>Request now ↗</button></div>
-      <div class="svc-card"><h3>Pet Vaccination</h3><p>Routine vaccines for dogs and cats.</p><button class="btn-teal" data-book>Request now ↗</button></div>
-      <div class="svc-card"><h3>General Check-up</h3><p>Free check-up for your pets.</p><button class="btn-teal" data-book>Request now ↗</button></div>
-    </div>
-  </div>
-</section>
+    <div class="hero-bubble">♡</div>
+  </section>
 
-<section class="block" id="about" style="padding-top:20px">
-  <div class="wrap cards">
-    <div class="info-card"><h3>Our Veterinary Services</h3><p>Care for every stage of your pet's life, from check-ups to vaccinations and grooming.</p></div>
-    <div class="info-card"><h3>Find a Clinic Near You</h3><p>Citrus, San Jose del Monte, Bulacan. Serving pets and families across Bulacan, Quezon City and Metro Manila.</p></div>
-    <div class="info-card"><h3>Reach Out To Us Anytime</h3><p>Our veterinary team is ready to provide guidance, information and support for you and your pet.</p></div>
-  </div>
-</section>
-
-<section class="block payments">
-  <div class="wrap">
-    <p>We are accepting Credit Card payment!</p>
-    <div class="pay-list"><span>GCash</span><span>PayMaya</span><span>PayPal</span><span>Mastercard</span><span>MariBank</span></div>
-  </div>
-</section>
-
-<section class="block" id="locations">
-  <div class="wrap">
-    <span class="eyebrow dark">Come visit us</span>
-    <h2 style="font-size:30px;font-weight:800;color:var(--teal-deep);margin:6px 0 8px">Visit Our LOCATIONS</h2>
-    <p style="color:var(--muted);margin-bottom:18px">Proudly serving pets and families across Bulacan, Quezon City and other parts of Metro Manila.</p>
-    <div style="border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(23,74,66,0.1)">
-      <iframe style="width:100%;height:340px;border:0;display:block"
-        src="https://www.google.com/maps?q=Citrus+San+Jose+del+Monte+Bulacan&output=embed"
-        title="Gentle Hands Clinic Location Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="contact">
-  <div class="contact-card">
-    <h2>Got any Questions or Inquiries?</h2>
-    <p>Reach out to us anytime. Our veterinary team is ready to provide guidance, information, and support for you and your pet.</p>
-    <form id="inquiryForm">
-      <div class="field"><input type="text" placeholder="Enter your full name" required></div>
-      <div class="row2">
-        <div class="field"><input type="email" placeholder="Email" required></div>
-        <div class="field"><input type="tel" placeholder="Phone"></div>
+  <!-- SERVICES -->
+  <section class="section-pad" id="services">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+        <div>
+          <span class="eyebrow">We're here to help</span>
+          <h2 class="fw-bold mb-0" style="font-size:30px">Services &amp; requests</h2>
+        </div>
+        <button class="btn btn-gh-outline px-3 py-2" id="makeRequestBtn">Make a request +</button>
       </div>
-      <div class="field"><textarea rows="5" placeholder="Write your message here" required></textarea></div>
-      <button type="submit" class="btn-teal btn-block">Submit inquiry</button>
-    </form>
-  </div>
-</section>
 
-<footer>&copy; 2026 Gentle Hands Animal Clinic and Shelter. All rights reserved.</footer>
+      <div class="input-group search-box mb-4">
+        <span class="input-group-text">⌕</span>
+        <input type="search" class="form-control" id="svcSearch" placeholder="Search services">
+      </div>
+
+      <div class="request-table table-responsive">
+        <table class="table mb-0">
+          <thead>
+            <tr><th>Service</th><th>Status</th><th class="text-end"></th></tr>
+          </thead>
+          <tbody id="serviceRows">
+            <tr data-name="wellness exam"><td>Wellness Exam</td><td><span class="badge badge-available px-3 py-2">Available</span></td>
+              <td class="text-end"><button class="btn btn-sm btn-gh" data-book="Wellness Exam">Request now ↗</button></td></tr>
+            <tr data-name="grooming"><td>Grooming</td><td><span class="badge badge-available px-3 py-2">Available</span></td>
+              <td class="text-end"><button class="btn btn-sm btn-gh" data-book="Grooming">Request now ↗</button></td></tr>
+            <tr data-name="pet vaccination"><td>Pet Vaccination</td><td><span class="badge badge-available px-3 py-2">Available</span></td>
+              <td class="text-end"><button class="btn btn-sm btn-gh" data-book="Pet Vaccination">Request now ↗</button></td></tr>
+            <tr data-name="general check-up"><td>General Check-up</td><td><span class="badge badge-available px-3 py-2">Available</span></td>
+              <td class="text-end"><button class="btn btn-sm btn-gh" data-book="General Check-up">Request now ↗</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE DETAILS -->
+  <section class="section-pad" id="service-details">
+    <div class="container">
+      <h2 class="fw-bold mb-1">Service Details</h2>
+      <p class="page-lead small mb-4">Learn more about this service</p>
+
+      <div class="detail-outer">
+        <div class="detail-inner">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-5 text-center">
+              <div class="rounded bg-white d-flex align-items-center justify-content-center" style="height:260px;font-size:64px">🐶</div>
+              <p class="caption">Veterinarian / Service Provider</p>
+            </div>
+            <div class="col-lg-7">
+              <div class="detail-title">
+                <span class="detail-icon">🩺</span>
+                <h3>Preventive care</h3>
+              </div>
+              <h6 class="detail-sub">Service include</h6>
+              <ul class="detail-list">
+                <li>Preventive Advice</li>
+                <li>Basic health Assessment</li>
+                <li>Wellness Check-up</li>
+              </ul>
+              <hr class="detail-hr">
+              <div class="row">
+                <div class="col-6">
+                  <div class="info-label">📅 Availability</div>
+                  <span class="badge-gh-solid">Available</span>
+                </div>
+                <div class="col-6">
+                  <div class="info-label">📍 Service Area</div>
+                  <div class="info-value">Bulacan</div>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-2 mt-4">
+                <button class="btn btn-gh btn-sm px-3" data-book="Wellness Exam">Request Service</button>
+                <a href="#services" class="btn btn-light btn-sm px-3 border">← Back to Services</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK LINKS -->
+  <section class="section-pad" id="about">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-6 col-lg-3">
+          <a class="quick-card qc-green" href="#locations">
+            <div><h3>Our Veterinary<br>Services</h3><small>Care for every stage</small><span class="mini-button">View now ↗</span></div>
+            <img src="https://vetmedbiosci.colostate.edu/vth/wp-content/uploads/sites/7/2020/07/Primary_08001_00367-scaled-e1603309650563.jpg" alt="">
+          </a>
+        </div>
+        <div class="col-6 col-lg-3">
+          <a class="quick-card qc-blue" href="#contact">
+            <div><h3>Receive<br>Email Updates</h3><small>News and pet tips</small><span class="mini-button">Sign up ↗</span></div>
+            <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=300&q=80" alt="">
+          </a>
+        </div>
+        <div class="col-6 col-lg-3">
+          <a class="quick-card qc-map" href="https://maps.app.goo.gl/9WGTPteuhqgryCi96" target="_blank" rel="noopener">
+            <div><h3>Find a Clinic<br>Near You</h3><small>Citrus, San Jose del Monte</small><span class="mini-button">Open map ↗</span></div>
+            <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=300&q=80" alt="">
+          </a>
+        </div>
+        <div class="col-6 col-lg-3">
+          <a class="quick-card qc-purple" href="#contact">
+            <div><h3>Reach Out To<br>Us Anytime</h3><small>We'd love to help</small><span class="mini-button">Contact us ↗</span></div>
+            <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=300&q=80" alt="">
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAYMENTS -->
+  <section class="payments">
+    <div class="container">
+      <p>We are accepting Credit Card payment!</p>
+      <div class="payment-logos">
+        <a class="pay-btn pay-gcash" href="https://www.gcash.com/" target="_blank" rel="noopener"><span class="pay-icon">G</span><span>GCash</span><span class="pay-arrow">↗</span></a>
+        <a class="pay-btn pay-maya" href="https://www.maya.ph/" target="_blank" rel="noopener"><span class="pay-icon">M</span><span>PayMaya</span><span class="pay-arrow">↗</span></a>
+        <a class="pay-btn pay-paypal" href="https://www.paypal.com/" target="_blank" rel="noopener"><span class="pay-icon">P</span><span>PayPal</span><span class="pay-arrow">↗</span></a>
+        <a class="pay-btn pay-mastercard" href="https://www.mastercard.com/" target="_blank" rel="noopener"><span class="pay-icon">◉</span><span>Mastercard</span><span class="pay-arrow">↗</span></a>
+        <a class="pay-btn pay-maribank" href="https://www.maribank.ph/" target="_blank" rel="noopener"><span class="pay-icon">M</span><span>MariBank</span><span class="pay-arrow">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATIONS -->
+  <section class="section-pad locations" id="locations">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <span class="eyebrow">Come visit us</span>
+          <h2>Visit Our<br><strong>LOCATIONS</strong></h2>
+          <p>Proudly serving pets and families across Bulacan, Quezon City and other parts of Metro Manila.</p>
+          <a class="fw-bold" style="color:#258b78;font-size:12px;" href="https://maps.app.goo.gl/9WGTPteuhqgryCi96" target="_blank" rel="noopener">Find a clinic near you ↗</a>
+        </div>
+        <div class="col-lg-7">
+          <div class="map-panel">
+            <iframe src="https://www.google.com/maps?q=Citrus+San+Jose+del+Monte+Bulacan&output=embed"
+              title="Gentle Hands Clinic Location Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-card">
+        <h2>Got any Questions or Inquiries?</h2>
+        <p class="lead-text">Reach out to us anytime. Our veterinary team is ready to provide guidance, information, and support for you and your pet.</p>
+        <form id="inquiryForm">
+          <div class="mb-3"><input type="text" class="form-control" placeholder="Enter your full name" required></div>
+          <div class="row g-3 mb-3">
+            <div class="col-md-6"><input type="email" class="form-control" placeholder="Email" required></div>
+            <div class="col-md-6"><input type="tel" class="form-control" placeholder="Phone"></div>
+          </div>
+          <div class="mb-3"><textarea class="form-control" rows="5" placeholder="Write your message here" required></textarea></div>
+          <button type="submit" class="btn btn-gh w-100 py-2">Submit inquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h6>GENTLE HANDS</h6>
+        <p class="small mb-0" style="opacity:.8">Animal Clinic and Shelter. Citrus, San Jose del Monte, Bulacan.</p>
+      </div>
+      <div class="col-6 col-md-4">
+        <h6>Quick links</h6>
+        <a href="#services">Services</a>
+        <a href="#about">About Us</a>
+        <a href="#locations">Locations</a>
+      </div>
+      <div class="col-6 col-md-4">
+        <h6>Account</h6>
+        <a href="#" id="footerSignIn">Sign In / Sign Up</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="copyright">&copy; 2026 Gentle Hands Animal Clinic and Shelter. All rights reserved.</div>
+  </div>
+</footer>
 
 <!-- AUTH MODAL -->
-<div class="overlay" id="authOverlay">
-  <div class="modal">
-    <button class="close-x" data-close>&times;</button>
-    <div class="tabs">
-      <button class="tab active" data-tab="login">Sign In</button>
-      <button class="tab" data-tab="signup">Sign Up</button>
+<div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4">
+      <div class="modal-body p-4 form-card border-0">
+        <div class="d-flex justify-content-end">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="d-flex gap-2 mb-4">
+          <button class="btn btn-gh w-50" id="tabLogin">Sign In</button>
+          <button class="btn btn-gh-outline w-50" id="tabSignup">Sign Up</button>
+        </div>
+        <div id="authMsg" class="alert d-none mb-3"></div>
+
+        <form id="loginForm" novalidate>
+          <h5 class="fw-bold mb-1" style="color:#278b79">Sign in to your account</h5>
+          <p class="page-lead mb-3">Enter your username and password.</p>
+          <div class="mb-3">
+            <label class="form-label" for="loginUser">Username</label>
+            <input id="loginUser" type="text" class="form-control" placeholder="Enter your username" autocomplete="username">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="loginPass">Password</label>
+            <input id="loginPass" type="password" class="form-control" placeholder="Enter your password" autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn btn-gh w-100 py-2">Sign In</button>
+        </form>
+
+        <form id="signupForm" novalidate style="display:none">
+          <h5 class="fw-bold mb-1" style="color:#278b79">Create an account</h5>
+          <p class="page-lead mb-3">You'll go straight to the booking dashboard after signing up.</p>
+          <div class="mb-3">
+            <label class="form-label" for="signUser">Username</label>
+            <input id="signUser" type="text" class="form-control" placeholder="Choose a username" autocomplete="username">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="signPass">Password</label>
+            <input id="signPass" type="password" class="form-control" placeholder="At least 6 characters" autocomplete="new-password">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="signConfirm">Confirm Password</label>
+            <input id="signConfirm" type="password" class="form-control" placeholder="Re-type your password" autocomplete="new-password">
+          </div>
+          <button type="submit" class="btn btn-gh w-100 py-2">Sign Up</button>
+        </form>
+      </div>
     </div>
-    <div id="authMsg" class="msg"></div>
-
-    <form id="loginForm" novalidate>
-      <h3>Sign in to your account</h3>
-      <p class="sub">Enter your username and password.</p>
-      <div class="field"><label for="loginUser">Username</label><input id="loginUser" type="text" placeholder="Enter your username" autocomplete="username"></div>
-      <div class="field"><label for="loginPass">Password</label><input id="loginPass" type="password" placeholder="Enter your password" autocomplete="current-password"></div>
-      <button type="submit" class="btn-teal btn-block">Sign In</button>
-    </form>
-
-    <form id="signupForm" novalidate style="display:none">
-      <h3>Create an account</h3>
-      <p class="sub">Choose a username and password. You'll go straight to the booking dashboard.</p>
-      <div class="field"><label for="signUser">Username</label><input id="signUser" type="text" placeholder="Choose a username" autocomplete="username"></div>
-      <div class="field"><label for="signPass">Password</label><input id="signPass" type="password" placeholder="At least 6 characters" autocomplete="new-password"></div>
-      <div class="field"><label for="signConfirm">Confirm Password</label><input id="signConfirm" type="password" placeholder="Re-type your password" autocomplete="new-password"></div>
-      <button type="submit" class="btn-teal btn-block">Sign Up</button>
-    </form>
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="common.js"></script>
 <script>
   // Already signed in? Go straight to the right dashboard
   const existing = getSession();
   if (existing) window.location.replace(homeFor(existing.role));
 
-  const authOverlay = document.getElementById("authOverlay");
+  const authModal = new bootstrap.Modal(document.getElementById("authModal"));
   const loginForm = document.getElementById("loginForm");
   const signupForm = document.getElementById("signupForm");
+
+  function switchTab(name) {
+    const isLogin = name === "login";
+    loginForm.style.display = isLogin ? "block" : "none";
+    signupForm.style.display = isLogin ? "none" : "block";
+    document.getElementById("tabLogin").className = "btn w-50 " + (isLogin ? "btn-gh" : "btn-gh-outline");
+    document.getElementById("tabSignup").className = "btn w-50 " + (isLogin ? "btn-gh-outline" : "btn-gh");
+    clearMsg("authMsg");
+  }
 
   function openAuth(tab, message) {
     clearMsg("authMsg");
     if (message) showMsg("authMsg", message, "error");
     switchTab(tab);
-    authOverlay.classList.add("show");
-  }
-  function switchTab(name) {
-    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
-    loginForm.style.display = name === "login" ? "block" : "none";
-    signupForm.style.display = name === "signup" ? "block" : "none";
-    clearMsg("authMsg");
+    authModal.show();
   }
 
-  document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => switchTab(t.dataset.tab)));
-  document.querySelector("[data-close]").addEventListener("click", () => authOverlay.classList.remove("show"));
-  authOverlay.addEventListener("click", e => { if (e.target === authOverlay) authOverlay.classList.remove("show"); });
-
+  document.getElementById("tabLogin").addEventListener("click", () => switchTab("login"));
+  document.getElementById("tabSignup").addEventListener("click", () => switchTab("signup"));
   document.getElementById("openAuthBtn").addEventListener("click", () => openAuth("login"));
-  document.getElementById("heroBookBtn").addEventListener("click", () => openAuth("login", "Sign in first to book an appointment."));
-  document.querySelectorAll("[data-book]").forEach(b => b.addEventListener("click", () => openAuth("login", "Sign in first to book an appointment.")));
+  document.getElementById("footerSignIn").addEventListener("click", e => { e.preventDefault(); openAuth("login"); });
 
-  // Sign up: new account is USER, goes straight to dashboard.html to book
+  // Booking routes: signed in -> dashboard (with service preselected), otherwise ask to sign in
+  function requestService(serviceName) {
+    const s = getSession();
+    if (!s) return openAuth("login", "Sign in first to book an appointment.");
+    window.location.href = "dashboard.html" + (serviceName ? "?service=" + encodeURIComponent(serviceName) : "");
+  }
+  document.getElementById("heroBookBtn").addEventListener("click", () => requestService(""));
+  document.getElementById("makeRequestBtn").addEventListener("click", () => requestService(""));
+  document.querySelectorAll("[data-book]").forEach(b => b.addEventListener("click", () => requestService(b.dataset.book)));
+
+  // Search filter for the services table
+  document.getElementById("svcSearch").addEventListener("input", e => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll("#serviceRows tr").forEach(tr => {
+      tr.style.display = tr.dataset.name.includes(q) ? "" : "none";
+    });
+  });
+
+  // Sign up: new account is USER, goes to dashboard.html to book
   signupForm.addEventListener("submit", e => {
     e.preventDefault();
     clearMsg("authMsg");
