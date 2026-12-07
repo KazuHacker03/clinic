@@ -28,6 +28,8 @@ h1, h2, h3, h4, h5, h6,
 
 a { text-decoration: none; }
 
+main { flex: 1; }
+
 .eyebrow {
     text-transform: uppercase;
     letter-spacing: 2px;
@@ -52,8 +54,6 @@ a { text-decoration: none; }
 .section-pad {
     padding: 56px 0;
 }
-
-main { flex: 1; }
 
 /* ---------- Header ---------- */
 .site-header {
@@ -108,13 +108,9 @@ main { flex: 1; }
 }
 
 .brand-mark {
+    width: 40px;
+    height: 40px;
     flex-shrink: 0;
-    display: inline-flex;
-}
-
-.brand-mark svg {
-    width: 38px;
-    height: 38px;
     display: block;
 }
 
@@ -133,7 +129,6 @@ main { flex: 1; }
 }
 
 .header-cta {
-    background: #fff;
     color: var(--gh-header);
     padding: .55rem 1.1rem;
     border-radius: 5px;
@@ -146,10 +141,6 @@ main { flex: 1; }
 .header-cta:hover {
     background: #eef7f4;
     color: var(--gh-header);
-}
-
-.site-header .btn-outline-light {
-    font-size: 12px;
 }
 
 /* ---------- Buttons ---------- */
@@ -193,10 +184,6 @@ main { flex: 1; }
     color: #fff;
 }
 
-.btn:disabled {
-    opacity: .5;
-}
-
 /* Logout button inside the dark header */
 .site-header .btn-gh-outline {
     border-color: #ffffff99;
@@ -207,6 +194,10 @@ main { flex: 1; }
 .site-header .btn-gh-outline:hover {
     background: #ffffff22;
     color: #fff;
+}
+
+.btn:disabled {
+    opacity: .5;
 }
 
 /* ---------- Hero ---------- */
@@ -350,7 +341,9 @@ main { flex: 1; }
 }
 
 /* ---------- Service details (dark card section) ---------- */
-#service-details .page-lead { color: var(--gh-muted); }
+#service-details .page-lead {
+    color: var(--gh-muted);
+}
 
 .detail-outer {
     background: #79c2b0;
@@ -364,7 +357,9 @@ main { flex: 1; }
     padding: 36px 30px;
 }
 
-.detail-inner img { border-radius: 6px; }
+.detail-inner img {
+    border-radius: 6px;
+}
 
 .caption {
     font-size: 12px;
@@ -412,7 +407,9 @@ main { flex: 1; }
     color: #1d4f47;
 }
 
-.detail-list li { margin-bottom: 6px; }
+.detail-list li {
+    margin-bottom: 6px;
+}
 
 .detail-list li::before {
     content: "✓";
@@ -557,7 +554,9 @@ main { flex: 1; }
     outline: none;
 }
 
-.pay-btn:active { transform: translateY(0); }
+.pay-btn:active {
+    transform: translateY(0);
+}
 
 .pay-icon {
     width: 30px;
@@ -699,7 +698,7 @@ main { flex: 1; }
     opacity: .75;
 }
 
-/* ---------- Cards and forms (dashboard and admin) ---------- */
+/* ---------- Cards and forms (login, dashboard, admin) ---------- */
 .card-gh {
     background: #fff;
     border: 1px solid var(--gh-line);
@@ -734,22 +733,6 @@ main { flex: 1; }
 .form-check-input:checked {
     background-color: var(--gh-teal);
     border-color: var(--gh-teal);
-}
-
-/* Auth modal uses the same look */
-.modal-content .form-card {
-    border: 0;
-    box-shadow: none;
-}
-
-.modal-content .form-control {
-    font-size: 13px;
-    border-color: #cbded5;
-}
-
-.modal-content .form-control:focus {
-    border-color: #3ba58d;
-    box-shadow: 0 0 0 .2rem #3ba58d25;
 }
 
 /* ---------- Responsive ---------- */
@@ -790,14 +773,37 @@ main { flex: 1; }
         font-size: 24px;
     }
 
-    .detail-inner { padding: 24px 18px; }
-    .detail-title h3 { font-size: 20px; }
-    .info-value { text-align: left; margin-top: 6px; }
+    .detail-inner {
+        padding: 24px 18px;
+    }
+
+    .detail-title h3 {
+        font-size: 20px;
+    }
+
+    .info-value {
+        text-align: left;
+        margin-top: 6px;
+    }
 }
 
 @media (max-width: 600px) {
-    .pay-btn { font-size: 12px; padding: 8px 14px 8px 8px; }
-    .pay-icon { width: 26px; height: 26px; font-size: 14px; }
-    .contact-card { padding: 18px; }
-    .form-card { padding: 20px; }
+    .pay-btn {
+        font-size: 12px;
+        padding: 8px 14px 8px 8px;
+    }
+
+    .pay-icon {
+        width: 26px;
+        height: 26px;
+        font-size: 14px;
+    }
+
+    .contact-card {
+        padding: 18px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
 }
