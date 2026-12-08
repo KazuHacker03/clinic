@@ -14,9 +14,11 @@
     { key: 'home',      label: 'Home',      href: 'index.html' },
     { key: 'services',  label: 'Services',  href: 'service-details.html' },
     { key: 'about',     label: 'About Us',  href: 'index.html#about' },
-    { key: 'locations', label: 'My Appointment', href: 'myappoint.html' },
-    
-   if (session) {
+    { key: 'locations', label: 'Locations', href: 'index.html#locations' },
+  ];
+
+  // Naka-login na: ang USER ay may My Booking at My Appointments. Ang ADMIN ay Admin lang.
+  if (session) {
     if (session.role === 'ADMIN') {
       navItems.push({ key: 'admin', label: 'Admin', href: 'admin.html' });
     } else {
