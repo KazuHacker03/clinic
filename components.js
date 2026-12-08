@@ -15,11 +15,13 @@
     { key: 'services',  label: 'Services',  href: 'service-details.html' },
     { key: 'about',     label: 'About Us',  href: 'index.html#about' },
     { key: 'locations', label: 'My Appointment', href: 'myappoint.html' },
-  ];
   if (session) {
-    navItems.push(session.role === 'ADMIN'
-      ? { key: 'admin', label: 'Admin', href: 'admin.html' }
-      : { key: 'dashboard', label: 'My Booking', href: 'dashboard.html' });
+    if (session.role === 'ADMIN') {
+      navItems.push({ key: 'admin', label: 'Admin', href: 'admin.html' });
+    } else {
+      navItems.push({ key: 'dashboard', label: 'My Booking', href: 'dashboard.html' });
+      navItems.push({ key: 'my-appointments', label: 'My Appointments', href: 'my-appointments.html' });
+    }
   }
 
   const navLinks = navItems.map(i =>
