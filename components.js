@@ -14,7 +14,7 @@
     { key: 'home',      label: 'Home',      href: 'index.html' },
     { key: 'services',  label: 'Services',  href: 'service-details.html' },
     { key: 'about',     label: 'About Us',  href: 'index.html#about' },
-    { key: 'locations', label: 'Locations', href: 'index.html#locations' },
+    { key: 'locations', label: 'My Appointment', href: 'myappoint.html' },
   ];
   if (session) {
     navItems.push(session.role === 'ADMIN'
