@@ -23,7 +23,7 @@
       navItems.push({ key: 'admin', label: 'Admin', href: 'admin.html' });
     } else {
       navItems.push({ key: 'dashboard', label: 'My Booking', href: 'dashboard.html' });
-      navItems.push({ key: 'my-appointments', label: 'My Appointments', href: 'my-appointments.html' });
+      navItems.push({ key: 'my-appointments', label: 'My Appointments', href: 'myappointments.html' });
     }
   }
 
