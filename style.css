@@ -309,6 +309,18 @@ main { flex: 1; }
 }
 
 /* ---------- Badges ---------- */
+.badge-available {
+    background: #e7f7f0;
+    color: #1f8a68;
+    font-weight: 600;
+    border-radius: 99px;
+}
+
+.badge-unavailable {
+    background: #fcf3c7;
+    color: #8a6a00;
+    font-weight: 600;
+    border-radius: 99px;
 }
 
 .badge-gh {
@@ -320,8 +332,8 @@ main { flex: 1; }
 
 .badge-gh-solid {
     display: inline-block;
-    background: transparent;   /* tinanggal ang fill */
-    color: #1f8a68;            /* kulay ng text */
+    background: #2a9a85;
+    color: #fff;
     font-size: 11px;
     font-weight: 600;
     padding: 6px 14px;
@@ -562,16 +574,6 @@ main { flex: 1; }
     opacity: .8;
 }
 
-.pay-gcash      { background: #0070e0; }
-.pay-gcash .pay-icon      { color: #0070e0; }
-.pay-maya       { background: #00b96b; }
-.pay-maya .pay-icon       { color: #00b96b; }
-.pay-paypal     { background: #1f4fa3; }
-.pay-paypal .pay-icon     { color: #1f4fa3; }
-.pay-mastercard { background: #eb001b; }
-.pay-mastercard .pay-icon { color: #eb001b; }
-.pay-maribank   { background: #0f6b5c; }
-.pay-maribank .pay-icon   { color: #0f6b5c; }
 
 /* ---------- Locations ---------- */
 .locations h2 {
