@@ -332,11 +332,12 @@ main { flex: 1; }
 
 .badge-gh-solid {
     display: inline-block;
-    background: #2a9a85;
-    color: #fff;
+    background: transparent !important;
+    color: #1f8a68;
     font-size: 11px;
     font-weight: 600;
     padding: 6px 14px;
+    border: 1px solid #1f8a68;
     border-radius: 4px;
 }
 
